@@ -1,5 +1,7 @@
 # Bitcoin Address Web Collector
 
+![tests](https://github.com/aashitashyam/bitcoin-address-web-collector/actions/workflows/tests.yml/badge.svg)
+
 A web crawler for discovering publicly exposed Bitcoin addresses and storing them with their source URL, page context, and observation history.
 
 The collector identifies candidate Bitcoin addresses in HTML pages, validates them using the appropriate address encoding and checksum rules, and stores the results in PostgreSQL. It can optionally query a Bitcoin Core node to check whether a matching unspent output currently exists.
@@ -357,6 +359,8 @@ The crawl queue is persistent, so restarting the program does not require starti
 * The collector does not use search-engine result pages as a crawling backend.
 
 ## Testing
+
+Run the unit tests from the repository root with `python -m pytest -q`.
 
 The Bitcoin address validator has been tested against valid and invalid address vectors covering:
 
